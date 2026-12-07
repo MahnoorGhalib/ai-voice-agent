@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-voice-agent"
+version = "0.1.0"
+description = "AI voice receptionist for a fictional physiotherapy practice: speech-to-text, intent detection, answers from the practice FAQ, booking / moving / cancelling in a calendar with no double booking, spoken replies, human handover and call logs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mahnoor Ghalib" }]
+dependencies = [
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+  "langchain-core>=0.3",
+  "langchain-google-genai>=2.0",
+  "langchain-ollama>=0.2",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+voice = ["faster-whisper>=1.0", "pyttsx3>=2.90"]
+piper = ["piper-tts>=1.2"]
+ui = ["streamlit>=1.50", "pandas>=2.0"]
+dev = ["pytest>=8", "ruff>=0.5"]
+record = ["playwright>=1.45", "pillow>=10"]
+
+[project.scripts]
+voice-agent = "voice_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]

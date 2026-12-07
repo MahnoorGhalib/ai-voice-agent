@@ -1,0 +1,46 @@
+# Practice information for the FICTIONAL physiotherapy practice "Lindenhof Physio".
+# The agent answers questions only from these entries (retrieval over keywords + English text).
+# Address and phone number are invented.
+
+- id: hours
+  keywords: [open, opening, hours, close, closing, when, monday, tuesday, wednesday, thursday, friday, saturday,
+             sunday, weekend, oeffnungszeiten, geoeffnet]
+  en: "We are open Monday to Thursday from 8:00 to 18:00 and on Friday from 8:00 to 14:00. We are closed at weekends."
+  de: "Wir haben Montag bis Donnerstag von 8 bis 18 Uhr und freitags von 8 bis 14 Uhr geöffnet. Am Wochenende ist geschlossen."
+
+- id: prices
+  keywords: [price, prices, cost, costs, much, fee, fees, pay, session, euro, euros, kosten, preis, kostet]
+  en: "A 30-minute physiotherapy session costs 45 euros for self-paying and private patients. Manual therapy and lymph drainage cost 55 euros per session."
+  de: "Eine 30-minütige Physiotherapie-Sitzung kostet 45 Euro für Selbstzahler und Privatpatienten. Manuelle Therapie und Lymphdrainage kosten 55 Euro pro Sitzung."
+
+- id: insurance
+  keywords: [insurance, insured, private, statutory, public, prescription, doctor, referral, krankenkasse, rezept,
+             versichert]
+  en: "We treat both private and statutory insurance patients. With a doctor's prescription, statutory insurance covers the treatment and you only pay the legal co-payment."
+  de: "Wir behandeln Privat- und Kassenpatienten. Mit einem ärztlichen Rezept übernimmt die gesetzliche Krankenkasse die Behandlung, Sie zahlen nur die gesetzliche Zuzahlung."
+
+- id: address
+  keywords: [address, where, located, location, find, street, directions, adresse, wo]
+  en: "Lindenhof Physio is at Beispielweg 7, 00000 Demostadt, on the ground floor next to the pharmacy."
+  de: "Lindenhof Physio finden Sie im Beispielweg 7, 00000 Demostadt, im Erdgeschoss neben der Apotheke."
+
+- id: parking
+  keywords: [parking, park, car, bus, tram, train, transport, get, parken, parkplatz]
+  en: "There are four free parking spaces behind the building, and the Lindenhof tram stop is a two-minute walk away."
+  de: "Hinter dem Gebäude gibt es vier kostenlose Parkplätze, und die Straßenbahnhaltestelle Lindenhof ist zwei Gehminuten entfernt."
+
+- id: services
+  keywords: [treat, treatment, therapy, services, offer, back, pain, neck, knee, shoulder, sports, injury, injuries,
+             massage, manual, lymph, drainage, rehab, rehabilitation, surgery, behandlung, rueckenschmerzen]
+  en: "We treat back and neck pain, sports injuries, and rehabilitation after surgery. We offer physiotherapy, manual therapy, lymph drainage and massage."
+  de: "Wir behandeln Rücken- und Nackenschmerzen, Sportverletzungen und Reha nach Operationen. Wir bieten Physiotherapie, manuelle Therapie, Lymphdrainage und Massage an."
+
+- id: bring
+  keywords: [bring, need, first, visit, towel, clothes, wear, mitbringen]
+  en: "For your first visit, please bring your prescription if you have one, any recent scans or reports, and a large towel."
+  de: "Bitte bringen Sie zum ersten Termin Ihr Rezept, falls vorhanden, aktuelle Befunde und ein großes Handtuch mit."
+
+- id: cancellation_policy
+  keywords: [policy, late, notice, charge, missed, miss, absage, absagen]
+  en: "Please cancel or move appointments at least 24 hours in advance. Missed appointments without notice may be charged."
+  de: "Bitte sagen Sie Termine mindestens 24 Stunden vorher ab oder verschieben Sie sie. Nicht abgesagte Termine können berechnet werden."

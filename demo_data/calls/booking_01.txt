@@ -1,0 +1,4 @@
+Hello, I'd like to book an appointment please.
+My name is Jonas Fairbank.
+Tuesday at 10 in the morning.
+Great, thank you. Bye.

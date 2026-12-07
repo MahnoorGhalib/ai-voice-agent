@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+output/
+# rebuilt automatically from its fixed seed: voice-agent reset
+demo_data/practice.db

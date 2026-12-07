@@ -1,0 +1,146 @@
+# The 12 FICTIONAL demo calls. All names are invented; caller IDs are fake (all zeros).
+# Each call has the caller's turns (one per line in <id>.txt, one spoken segment each in <id>.wav)
+# and the expected result. The demo runs on a fixed date: Monday 11 January 2027, 09:00.
+
+- id: booking_01
+  title: Booking, details given step by step
+  caller_id: "+49 000 0000001"
+  turns:
+    - Hello, I'd like to book an appointment please.
+    - My name is Jonas Fairbank.
+    - Tuesday at 10 in the morning.
+    - Great, thank you. Bye.
+  expect:
+    outcome: booked
+    appointment: {name: Jonas Fairbank, date: "2027-01-12", time: "10:00"}
+
+- id: booking_02_slot_taken
+  title: Booking, the requested time is taken
+  caller_id: "+49 000 0000002"
+  turns:
+    - Hi, this is Mila Hollins. Can I get an appointment on Thursday at 2 pm?
+    - 3:30 then.
+    - Perfect, thanks.
+  expect:
+    outcome: booked
+    appointment: {name: Mila Hollins, date: "2027-01-14", time: "15:30"}
+    reply_contains: {1: "taken"}
+
+- id: reschedule_01
+  title: Moving an appointment
+  caller_id: "+49 000 0000003"
+  turns:
+    - Hi, it's Clara Redfern. I need to move my appointment.
+    - Friday at 11 please.
+    - Thank you, goodbye.
+  expect:
+    outcome: rescheduled
+    appointment: {name: Clara Redfern, date: "2027-01-15", time: "11:00"}
+    previous: {date: "2027-01-12", time: "09:00"}
+
+- id: cancel_01
+  title: Cancelling an appointment
+  caller_id: "+49 000 0000004"
+  turns:
+    - Hello, I have to cancel my appointment. My name is Paul Thornbury.
+    - Yes please.
+    - Thanks, bye.
+  expect:
+    outcome: cancelled
+    appointment: {name: Paul Thornbury, date: "2027-01-14", time: "08:30"}
+
+- id: price_01
+  title: Price and insurance questions
+  caller_id: "+49 000 0000005"
+  turns:
+    - How much does a physiotherapy session cost?
+    - And do you take patients with statutory insurance?
+    - OK, thanks.
+  expect:
+    outcome: answered
+    topics: [prices, insurance]
+    reply_contains: {1: "45 euros"}
+
+- id: hours_address_01
+  title: Opening hours and address
+  caller_id: "+49 000 0000006"
+  turns:
+    - When are you open on Fridays?
+    - And where exactly are you?
+    - Thank you.
+  expect:
+    outcome: answered
+    topics: [hours, address]
+    reply_contains: {1: "14:00", 2: "Beispielweg 7"}
+
+- id: unclear_01
+  title: An unclear request, then a clear question
+  caller_id: "+49 000 0000007"
+  turns:
+    - Um, yeah, it's about the thing from last time, you know?
+    - Sorry. Do you treat back pain?
+    - Good to know, thanks.
+  expect:
+    outcome: answered
+    topics: [services]
+    reply_contains: {1: "I can help with"}
+
+- id: fully_booked_01
+  title: Asking for a fully booked day
+  caller_id: "+49 000 0000008"
+  turns:
+    - Can I book something on Wednesday? I'm Ben Larkfield.
+    - Thursday at 9 is fine.
+    - Thanks a lot.
+  expect:
+    outcome: booked
+    appointment: {name: Ben Larkfield, date: "2027-01-14", time: "09:00"}
+    reply_contains: {1: "fully booked"}
+
+- id: human_01
+  title: Caller asks for a person
+  caller_id: "+49 000 0000009"
+  turns:
+    - Can I speak to a real person please?
+    - Ida Merriweather.
+    - Thanks.
+  expect:
+    outcome: handover
+    callback: {name: Ida Merriweather, reason: asked for a person}
+
+- id: angry_01
+  title: An angry caller
+  caller_id: "+49 000 0000010"
+  turns:
+    - This is ridiculous! I've been waiting for a callback for three days.
+    - Theo Underhill.
+  expect:
+    outcome: handover
+    callback: {name: Theo Underhill, reason: complaint}
+    reply_contains: {1: "sorry"}
+
+- id: german_switch_01
+  title: Caller switches to German mid-call
+  caller_id: "+49 000 0000011"
+  turns:
+    - Hello, I'd like to book an appointment.
+    - Sprechen Sie auch Deutsch? Ich heiße Lea Kestrel.
+    - Am Freitag um neun Uhr, bitte.
+    - Danke, tschüss.
+  expect:
+    outcome: booked
+    language: de
+    appointment: {name: Lea Kestrel, date: "2027-01-15", time: "09:00"}
+    reply_contains: {2: "Deutsch", 3: "Freitag"}
+
+- id: outside_hours_01
+  title: Booking outside opening hours
+  caller_id: "+49 000 0000012"
+  turns:
+    - Hi, Max Ashdown here. Could I come in on Friday at 6 pm?
+    - Then Monday the 18th at 8 am.
+    - Thank you.
+  expect:
+    outcome: booked
+    appointment: {name: Max Ashdown, date: "2027-01-18", time: "08:00"}
+    reply_contains: {1: "14:00"}
